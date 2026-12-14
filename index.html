@@ -5,385 +5,150 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MÍDIA — A SERVIÇO DO REINO</title>
 <style>
-:root{--bg:#080b09;--panel:#111813;--panel2:#17221a;--green:#16823b;--green2:#22a34e;--text:#f4f7f4;--muted:#aab6ac;--line:#29372d;--danger:#ff7777}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#14351f 0,transparent 38%),var(--bg);color:var(--text);font:15px Inter,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
-button,input{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:12px 16px;background:var(--green);color:white;font-weight:700}button:hover{background:var(--green2)}button.secondary{background:#26332a;border:1px solid var(--line)}button:disabled{opacity:.5;cursor:not-allowed}
-.wrap{max-width:1100px;margin:auto;padding:28px 20px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:14px}.mark{width:48px;height:48px;border:1px solid #367449;border-radius:14px;display:grid;place-items:center;color:#6bd18b;font-size:22px;font-weight:900}.brand h1{font-size:21px;letter-spacing:2px;margin:0}.brand p{margin:3px 0 0;color:#79c68e;font-size:11px;letter-spacing:2px}.card{background:linear-gradient(145deg,#121b15,#0e140f);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 18px 50px #0005}.login{max-width:470px;margin:7vh auto}.eyebrow{color:#78d18e;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.muted{color:var(--muted)}label{display:block;color:#d6e0d8;font-size:13px;margin:16px 0 7px}input{width:100%;padding:13px 14px;border-radius:10px;background:#090e0b;border:1px solid #334338;color:white;outline:none}input:focus{border-color:#35a85b}.full{width:100%;margin-top:20px}.error{color:var(--danger);font-size:13px;margin-top:12px;white-space:pre-wrap}.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:15px;min-height:118px}.tile strong{display:block;font-size:16px;margin:10px 0 5px}.tile span{color:var(--muted);font-size:13px}.icon{font-size:22px;color:#70ce8b}.welcome{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:22px}.welcome h2{margin:6px 0;font-size:27px}.badge{display:inline-block;padding:6px 10px;border-radius:30px;background:#173c24;color:#9ce5ae;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px}.section{margin-top:24px}.section h3{margin:0 0 14px}.notice{border:1px solid #695b2b;background:#2b2512;color:#f0dfa3;padding:14px;border-radius:12px;font-size:13px;line-height:1.5}.footer{color:#738078;text-align:center;font-size:12px;margin:28px 0}.linkbtn{background:none;color:#91dba5;padding:8px}.config{max-width:650px;margin:5vh auto}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
-@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.welcome{align-items:flex-start;flex-direction:column}.top{align-items:flex-start}.card{padding:19px}}
-@media(max-width:440px){.grid{grid-template-columns:1fr}.wrap{padding:18px 13px}}
-
-select{width:100%;padding:13px 14px;border-radius:10px;background:#090e0b;border:1px solid #334338;color:white}
-.item{padding:15px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}
-.item h4{margin:0 0 6px}.small{font-size:12px;color:var(--muted);line-height:1.5}
-.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#1b3824;color:#a6e8b7;font-size:11px;margin:3px 4px 3px 0}
-.actionrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actionrow button{padding:8px 11px;font-size:12px}
-.assignment-row{display:grid;grid-template-columns:1.2fr 1fr auto;gap:8px;margin:8px 0}
-@media(max-width:600px){.assignment-row{grid-template-columns:1fr}.row>*{min-width:100%}}
+:root{color-scheme:dark;--bg:#080d09;--panel:#111a13;--line:#2b3b2e;--green:#16823b;--text:#f4f7f4;--muted:#aeb9af;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 0%,#173b22 0,transparent 42%),var(--bg);color:var(--text);font:15px system-ui,Arial,sans-serif;display:grid;place-items:center;padding:22px}
+main{width:min(100%,520px)}.brand{text-align:center;margin-bottom:22px}.brand h1{font-size:34px;letter-spacing:5px;margin:0}.brand p{color:#9bd4a8;letter-spacing:3px;font-size:12px;margin:6px 0}.brand .phrase{color:var(--muted);letter-spacing:0;font-size:13px}
+.card{background:rgba(17,26,19,.97);border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 18px 60px #0008}.hidden{display:none!important}h2{margin:0 0 8px;font-size:22px}.muted{color:var(--muted);line-height:1.5;margin:0 0 20px}label{display:block;margin:14px 0 7px;color:#d9e5db;font-size:13px}input{width:100%;padding:13px 14px;background:#080e09;color:white;border:1px solid #3a4d3d;border-radius:10px;font-size:15px}button{width:100%;padding:13px 16px;margin-top:18px;border:0;border-radius:10px;background:var(--green);color:white;font-weight:700;font-size:15px;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.secondary{background:#26362a}.msg{margin-top:14px;white-space:pre-wrap;line-height:1.45;color:#b9e9c3}.error{color:var(--red)}.small{font-size:12px;color:var(--muted);margin-top:14px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.top button{width:auto;margin:0;padding:9px 13px}.tile{border:1px solid var(--line);padding:15px;border-radius:12px;margin-top:12px;background:#0c140e}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header class="top">
- <div class="brand"><div class="mark">M</div><div><h1>MÍDIA</h1><p>A SERVIÇO DO REINO</p></div></div>
- <button id="settingsBtn" class="secondary hidden">Configuração</button>
-</header>
-
-<section id="configView" class="card config">
- <div class="eyebrow">Primeira configuração</div><h2>Conectar ao Supabase</h2>
- <p class="muted">Informe a URL-base do projeto e a Publishable key. Não use a Secret key aqui.</p>
- <label for="projectUrl">Project URL</label><input id="projectUrl" placeholder="https://seu-projeto.supabase.co" autocomplete="off">
- <label for="publicKey">Publishable key</label><input id="publicKey" placeholder="sb_publishable_..." autocomplete="off">
- <button id="saveConfig" class="full" type="button" onclick="window.midiaConfigClick()">Salvar conexão</button><div id="configError" class="error"></div>
-</section>
-
-<section id="loginView" class="card login hidden">
- <div class="eyebrow">Comunidade Fonte Viva</div><h2>Bem-vindo(a)</h2><p class="muted">Entre com seu e-mail e senha cadastrados.</p>
- <form id="loginForm">
-  <label for="email">E-mail</label><input id="email" type="email" required autocomplete="username">
-  <label for="password">Senha</label><input id="password" type="password" required autocomplete="current-password">
-  <button class="full" id="loginBtn">Entrar</button>
- </form><div id="loginError" class="error"></div>
-</section>
-
-<section id="appView" class="hidden">
- <div class="welcome"><div><span class="badge" id="roleBadge"></span><h2 id="hello">Olá!</h2><p class="muted">Cada detalhe comunica. Cada registro eterniza. Cada mensagem anuncia Cristo.</p></div><button id="logoutBtn" class="secondary">Sair</button></div>
- <div id="adminNotice" class="notice hidden">Painel administrativo • gerencie escalas e solicitações da equipe.</div>
- <div class="section">
-  <div class="row" style="align-items:center"><h3 id="moduleHeading">Escalas</h3><button id="refreshBtn" class="secondary" style="max-width:150px">Atualizar</button></div>
-  <div id="appMessage" class="error"></div>
-  <div id="adminArea" class="hidden">
-   <div class="card section">
-    <h3>➕ Criar escala</h3>
-    <form id="scheduleForm">
-     <label>Nome do culto ou evento</label>
-     <select id="eventPreset">
-      <option>Reunião de Oração</option><option>Quinta Profética</option><option>EBD</option><option>Culto da Família</option><option>Outros</option>
-     </select>
-     <label>Nome personalizado (opcional)</label><input id="customTitle" placeholder="Preencha se escolheu Outros ou quiser personalizar">
-     <div class="row">
-      <div><label>Data</label><input id="scheduleDate" type="date" required></div>
-      <div><label>Início</label><input id="startTime" type="time" required></div>
-      <div><label>Término</label><input id="endTime" type="time"></div>
-     </div>
-     <label>Local / observações</label><input id="scheduleNotes" placeholder="Informações adicionais (opcional)">
-     <label>Voluntários e funções</label>
-     <div id="assignmentFields"></div>
-     <button type="button" id="addAssignment" class="secondary" style="margin-top:12px">+ Adicionar função</button>
-     <button class="full" id="saveScheduleBtn">Salvar escala</button>
-    </form>
-   </div>
-   <div class="card section">
-    <h3>Solicitações pendentes</h3>
-    <div id="requestsList" class="muted">Carregando...</div>
-   </div>
-  </div>
-  <div class="card section">
-   <h3 id="listTitle">Escalas</h3>
-   <div id="scheduleList" class="muted">Carregando...</div>
-  </div>
-  <div class="card section">
-   <h3>☑️ Checklist da equipe</h3>
-   <div id="adminTaskForm" class="hidden">
-    <form id="taskForm">
-     <label>Nome da tarefa</label><input id="taskTitle" required placeholder="Ex.: Separar equipamentos de fotografia">
-     <label>Descrição</label><input id="taskDescription" placeholder="Orientações e detalhes (opcional)">
-     <div class="row">
-      <div><label>Responsável</label><select id="taskAssignee" required></select></div>
-      <div><label>Prazo</label><input id="taskDue" type="datetime-local"></div>
-     </div>
-     <button class="full" id="saveTaskBtn">Criar tarefa</button>
-    </form>
-   </div>
-   <div id="taskList" class="muted">Carregando checklist...</div>
-  </div>
- </div>
-</section>
-<div class="footer">MÍDIA • COMUNIDADE FONTE VIVA</div>
-</div>
+<main>
+ <header class="brand"><h1>MÍDIA</h1><p>A SERVIÇO DO REINO</p><div class="phrase">Cada detalhe comunica. Cada registro eterniza. Cada mensagem anuncia Cristo.</div></header>
+ <section id="config" class="card">
+  <h2>Conectar ao Supabase</h2><p class="muted">Configure a conexão uma única vez neste navegador.</p>
+  <label for="projectUrl">Project URL</label><input id="projectUrl" type="url" placeholder="https://seu-projeto.supabase.co" autocomplete="url">
+  <label for="publishableKey">Publishable key</label><input id="publishableKey" type="password" placeholder="sb_publishable_..." autocomplete="off">
+  <button id="connectBtn" type="button">Salvar conexão</button><div id="configMsg" class="msg" role="status"></div>
+  <p class="small">Use somente a chave pública Publishable/anon. Nunca coloque uma Secret key aqui.</p>
+ </section>
+ <section id="login" class="card hidden">
+  <h2>Acessar o MÍDIA</h2><p class="muted">Entre com seu e-mail e senha cadastrados.</p>
+  <form id="loginForm">
+   <label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required>
+   <label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required>
+   <button id="loginBtn" type="submit">Entrar</button>
+  </form>
+  <div id="loginMsg" class="msg" role="status"></div>
+  <button id="changeConnection" class="secondary" type="button">Alterar conexão</button>
+ </section>
+ <section id="dashboard" class="card hidden">
+  <div class="top"><div><h2 id="welcome">Painel</h2><div id="role" class="small"></div></div><button id="logout" class="secondary" type="button">Sair</button></div>
+  <div class="tile">A autenticação e o perfil foram validados. Os módulos serão ativados após confirmarmos este acesso.</div>
+  <div id="profileMsg" class="msg"></div>
+ </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
-window.midiaConfigClick = async function(){
- const status=document.getElementById('configError');
- const btn=document.getElementById('saveConfig');
- status.textContent='Botão acionado. Verificando os dados...';
- btn.textContent='Verificando...';
- btn.disabled=true;
- try {
-  const raw=document.getElementById('projectUrl').value.trim();
-  const key=document.getElementById('publicKey').value.trim();
-  const parsed=new URL(raw);
-  if(parsed.protocol!=='https:' || !parsed.hostname.endsWith('.supabase.co')) throw new Error('URL inválida: use somente https://SEU-PROJETO.supabase.co, sem /rest/v1/.');
-  if(!key.startsWith('sb_publishable_') && !key.startsWith('eyJ')) throw new Error('A chave não parece ser uma Publishable key ou anon pública.');
-  const url=parsed.origin;
-  status.textContent='Dados válidos. Carregando biblioteca do Supabase...';
-  let loaded=!!window.supabase?.createClient;
-  if(!loaded){
-   loaded=await new Promise(resolve=>{
-    const sc=document.createElement('script');
-    sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
-    sc.onload=()=>resolve(!!window.supabase?.createClient);
-    sc.onerror=()=>resolve(false);
-    document.head.appendChild(sc);
-   });
-  }
-  if(!loaded) throw new Error('Não foi possível carregar o Supabase. Verifique a conexão com a internet ou bloqueio de scripts no navegador.');
-  const client=window.supabase.createClient(url,key);
-  localStorage.setItem('fv_supabase_url',url);
-  localStorage.setItem('fv_supabase_key',key);
-  window.supabaseClient=client;
-  // Entrega a instância ao código principal sem recarregar a página.
-  window.dispatchEvent(new CustomEvent('midia-supabase-ready',{detail:{client,url,key}}));
-  status.textContent='';
-  document.getElementById('configView').classList.add('hidden');
-  document.getElementById('loginView').classList.remove('hidden');
- } catch(err) {
-  status.textContent=err.message || String(err);
-  btn.textContent='Salvar conexão';
-  btn.disabled=false;
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const KEY_URL='midia_supabase_url_v1', KEY_PUBLIC='midia_supabase_publishable_v1';
+ let client=null, currentUser=null, authListener=null;
+ function show(which){
+  $('config').classList.toggle('hidden',which!=='config');
+  $('login').classList.toggle('hidden',which!=='login');
+  $('dashboard').classList.toggle('hidden',which!=='dashboard');
  }
-};
-function loadSupabaseFallback(){
- if(window.supabase?.createClient) return Promise.resolve(true);
- return new Promise(resolve=>{
-  const script=document.createElement('script');
-  script.src='https://unpkg.com/@supabase/supabase-js@2';
-  script.onload=()=>resolve(!!window.supabase?.createClient);
-  script.onerror=()=>resolve(false);
-  document.head.appendChild(script);
- });
-}
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-async function ensureSupabaseLibrary(){
- if(window.supabase?.createClient) return true;
- const sources=[
-  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
-  'https://unpkg.com/@supabase/supabase-js@2'
- ];
- for(const src of sources){
-  const loaded=await new Promise(resolve=>{
-   const script=document.createElement('script');
-   script.src=src;
-   script.onload=()=>resolve(!!window.supabase?.createClient);
-   script.onerror=()=>resolve(false);
-   document.head.appendChild(script);
+ function message(id,text,error){
+  const el=$(id);el.textContent=text||'';el.classList.toggle('error',!!error);
+ }
+ function validUrl(value){
+  const u=new URL(value);
+  if(u.protocol!=='https:' || !u.hostname.endsWith('.supabase.co')) throw new Error('Informe a Project URL no formato https://seu-projeto.supabase.co, sem /rest/v1/.');
+  return u.origin;
+ }
+ function getLibrary(){
+  if(!window.supabase || typeof window.supabase.createClient!=='function') throw new Error('A biblioteca do Supabase não carregou. Atualize a página e verifique sua conexão com a internet.');
+ }
+ function createSupabase(url,key){
+  getLibrary();
+  return window.supabase.createClient(url,key,{
+   auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage,storageKey:'midia-fv-auth-v1'}
   });
-  if(loaded) return true;
  }
- throw new Error('Não foi possível carregar a biblioteca do Supabase. Verifique a internet e tente novamente.');
-}
-const createClient = (...args) => {
- if (!window.supabase || typeof window.supabase.createClient !== 'function') {
-  throw new Error('Biblioteca do Supabase ainda não carregada.');
+ async function openExistingConnection(){
+  const url=localStorage.getItem(KEY_URL), key=localStorage.getItem(KEY_PUBLIC);
+  if(!url||!key){show('config');return;}
+  try{
+   getLibrary();
+   client=createSupabase(url,key);
+   const {data,error}=await client.auth.getSession();
+   if(error) throw error;
+   if(data.session){await loadProfile(data.session.user);return;}
+   show('login');
+  }catch(err){
+   client=null;show('login');
+   message('loginMsg','Não foi possível restaurar a sessão/conexão: '+err.message,true);
+  }
  }
- return window.supabase.createClient(...args);
-};
-const $=id=>document.getElementById(id);
-let supabase=window.supabaseClient||null, profile=null, volunteers=[];
-window.addEventListener('midia-supabase-ready', event=>{ supabase=event.detail.client; });
-const functionsList=['Video Maker / Story','Mesa de Som','Projetor','Fotos'];
-function show(view){['configView','loginView','appView'].forEach(v=>$(v).classList.toggle('hidden',v!==view));}
-async function connect(){
- const url=localStorage.getItem('fv_supabase_url'), key=localStorage.getItem('fv_supabase_key');
- if(!url||!key){show('configView');return false;}
- await ensureSupabaseLibrary();
- supabase=window.supabaseClient||createClient(url,key);
- return true;
-}
-$('settingsBtn').onclick=()=>{ $('projectUrl').value=localStorage.getItem('fv_supabase_url')||'';$('publicKey').value=localStorage.getItem('fv_supabase_key')||'';show('configView');};
-$('loginForm').onsubmit=async e=>{
- e.preventDefault();$('loginError').textContent='';$('loginBtn').disabled=true;$('loginBtn').textContent='Entrando...';
- try{const {data,error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await loadProfile(data.user.id);}
- catch(err){$('loginError').textContent=err.message||'Não foi possível entrar.';}
- finally{$('loginBtn').disabled=false;$('loginBtn').textContent='Entrar';}
-};
-async function loadProfile(userId){
- const {data,error}=await supabase.from('profiles').select('id,full_name,role,active').eq('id',userId).single();
- if(error)throw new Error('Login realizado, mas não foi possível carregar o perfil: '+error.message);
- if(!data.active){await supabase.auth.signOut();throw new Error('Sua conta está inativa. Procure um administrador.');}
- if(!['admin','volunteer'].includes(data.role)){await supabase.auth.signOut();throw new Error('Perfil sem uma função reconhecida. Procure um administrador.');}
- profile=data;await renderApp();
-}
-function setMessage(msg,isError=true){$('appMessage').textContent=msg||'';$('appMessage').style.color=isError?'var(--danger)':'#9ce5ae';}
-function addAssignmentRow(){
- const row=document.createElement('div');row.className='assignment-row';
- const sel=document.createElement('select');sel.className='volunteer-select';
- sel.innerHTML='<option value="">Selecione o voluntário</option>'+volunteers.map(v=>`<option value="${v.id}">${escapeHtml(v.full_name||'Sem nome')}</option>`).join('');
- const fn=document.createElement('select');fn.className='function-select';
- fn.innerHTML=functionsList.map(f=>`<option>${f}</option>`).join('');
- const del=document.createElement('button');del.type='button';del.className='secondary';del.textContent='Remover';del.onclick=()=>row.remove();
- row.append(sel,fn,del);$('assignmentFields').append(row);
-}
-function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function dateBR(v){if(!v)return '';return new Date(v+'T12:00:00').toLocaleDateString('pt-BR');}
-function dateTimeBR(v){return new Date(v).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});}
-async function renderApp(){
- const admin=profile.role==='admin';
- $('hello').textContent='Olá, '+(profile.full_name||'usuário')+'!';
- $('roleBadge').textContent=admin?'Administrador':'Voluntário';
- $('adminNotice').classList.toggle('hidden',!admin);
- $('adminArea').classList.toggle('hidden',!admin);
- $('settingsBtn').classList.remove('hidden');
- $('moduleHeading').textContent=admin?'Gestão de escalas':'Minha escala';
- $('listTitle').textContent=admin?'Todas as escalas':'Minhas próximas escalas';
- if(admin){
-  const {data,error}=await supabase.from('profiles').select('id,full_name').eq('role','volunteer').eq('active',true).order('full_name');
-  if(error){setMessage('Não foi possível carregar voluntários: '+error.message);return;}
-  volunteers=data||[];$('assignmentFields').innerHTML='';addAssignmentRow();
-  $('adminTaskForm').classList.remove('hidden');
-  $('taskAssignee').innerHTML='<option value="">Selecione o responsável</option>'+volunteers.map(v=>`<option value="${v.id}">${escapeHtml(v.full_name||'Sem nome')}</option>`).join('');
- } else {
-  $('adminTaskForm').classList.add('hidden');
+ async function loadProfile(user){
+  currentUser=user;
+  show('dashboard');
+  $('welcome').textContent='Carregando perfil...';
+  $('role').textContent='';
+  const {data,error}=await client.from('profiles').select('id,full_name,role,active').eq('id',user.id).single();
+  if(error){
+   $('welcome').textContent='Autenticação realizada';
+   message('profileMsg','O login foi aceito pelo Supabase, mas a leitura do perfil falhou: '+error.message,true);
+   return;
+  }
+  if(!data.active){
+   await client.auth.signOut();
+   currentUser=null;show('login');
+   message('loginMsg','Esta conta está inativa. Procure uma administradora.',true);
+   return;
+  }
+  if(!['admin','volunteer'].includes(data.role)){
+   message('profileMsg','O perfil não possui uma função válida. Verifique o campo role na tabela profiles.',true);
+   return;
+  }
+  $('welcome').textContent='Olá, '+(data.full_name||user.email)+'!';
+  $('role').textContent=data.role==='admin'?'Administradora':'Voluntário';
+  message('profileMsg','Acesso autenticado e perfil carregado.',false);
  }
- await refreshData();
-}
-async function loadTasks(){
- $('taskList').textContent='Carregando checklist...';
- try{
-  let q=supabase.from('tasks').select('id,title,description,assigned_to,due_at,status,created_at,profiles:assigned_to(full_name)');
-  if(profile.role==='volunteer')q=q.eq('assigned_to',profile.id);
-  const {data,error}=await q.order('due_at',{ascending:true,nullsFirst:false});
-  if(error)throw error;
-  if(!data?.length){$('taskList').innerHTML='<p class="muted">Nenhuma tarefa cadastrada.</p>';return;}
-  const statusLabel={pending:'Pendente',in_progress:'Em andamento',done:'Concluída'};
-  $('taskList').innerHTML=data.map(t=>`<div class="item">
-   <h4>${escapeHtml(t.title)}</h4>
-   ${t.description?`<div class="small">${escapeHtml(t.description)}</div>`:''}
-   <div class="small">${profile.role==='admin'?'Responsável: '+escapeHtml(t.profiles?.full_name||'Não atribuído')+' • ':''}${t.due_at?'Prazo: '+dateTimeBR(t.due_at):'Sem prazo'}</div>
-   <span class="pill">${statusLabel[t.status]||t.status}</span>
-   <div class="actionrow">
-    <button data-task-status="in_progress" data-id="${t.id}" class="secondary">Em andamento</button>
-    <button data-task-status="done" data-id="${t.id}">Concluir</button>
-    ${profile.role==='admin'?`<button data-task-delete="${t.id}" class="secondary">Excluir</button>`:''}
-   </div>
-  </div>`).join('');
-  document.querySelectorAll('[data-task-status]').forEach(b=>b.onclick=()=>updateTaskStatus(b.dataset.id,b.dataset.taskStatus));
-  document.querySelectorAll('[data-task-delete]').forEach(b=>b.onclick=()=>deleteTask(b.dataset.taskDelete));
- }catch(e){$('taskList').textContent='Erro ao carregar checklist: '+e.message;}
-}
-async function updateTaskStatus(id,status){
- const {error}=await supabase.from('tasks').update({status,updated_at:new Date().toISOString()}).eq('id',id);
- if(error){setMessage('Não foi possível atualizar a tarefa: '+error.message);return;}
- setMessage('Checklist atualizado.',false);await loadTasks();
-}
-async function deleteTask(id){
- if(!confirm('Excluir esta tarefa?'))return;
- const {error}=await supabase.from('tasks').delete().eq('id',id);
- if(error){setMessage('Não foi possível excluir a tarefa: '+error.message);return;}
- setMessage('Tarefa excluída.',false);await loadTasks();
-}
-$('taskForm').onsubmit=async e=>{
- e.preventDefault();setMessage('');
- const payload={title:$('taskTitle').value.trim(),description:$('taskDescription').value.trim()||null,assigned_to:$('taskAssignee').value,due_at:$('taskDue').value?new Date($('taskDue').value).toISOString():null,created_by:profile.id,status:'pending'};
- $('saveTaskBtn').disabled=true;
- const {error}=await supabase.from('tasks').insert(payload);
- $('saveTaskBtn').disabled=false;
- if(error){setMessage('Não foi possível criar a tarefa: '+error.message+' Verifique as permissões da tabela tasks.');return;}
- $('taskForm').reset();setMessage('Tarefa criada e atribuída.',false);await loadTasks();
-}
-async function refreshData(){
- setMessage('');
- await loadSchedules();
- if(profile.role==='admin')await loadRequests();
- await loadTasks();
-}
-async function loadSchedules(){
- $('scheduleList').textContent='Carregando...';
- try{
-  let q=supabase.from('schedule_assignments').select('id,volunteer_id,function_name,status,response_note,schedules(id,title,starts_at,ends_at,notes)');
-  if(profile.role==='volunteer')q=q.eq('volunteer_id',profile.id);
-  const {data,error}=await q.order('created_at',{ascending:false});
-  if(error)throw error;
-  const rows=(data||[]).filter(x=>x.schedules).sort((a,b)=>new Date(a.schedules.starts_at)-new Date(b.schedules.starts_at));
-  if(!rows.length){$('scheduleList').innerHTML='<p class="muted">Nenhuma escala encontrada.</p>';return;}
-  $('scheduleList').innerHTML=rows.map(a=>{
-   const s=a.schedules, status=a.status==='confirmed'?'Confirmado':a.status==='unavailable'?'Indisponível':'Pendente';
-   const isPast=new Date(s.starts_at)<new Date();
-   return `<div class="item"><h4>${escapeHtml(s.title)}</h4><div class="small">${dateTimeBR(s.starts_at)}${s.ends_at?' – '+new Date(s.ends_at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):''}</div>
-    <div><span class="pill">${escapeHtml(a.function_name)}</span><span class="pill">${status}</span></div>
-    ${s.notes?`<div class="small">${escapeHtml(s.notes)}</div>`:''}
-    ${profile.role==='volunteer'&&!isPast?`<div class="actionrow"><button data-confirm="${a.id}">Confirmar presença</button><button class="secondary" data-request="unavailable" data-id="${a.id}">Não poderei comparecer</button><button class="secondary" data-request="swap" data-id="${a.id}">Solicitar troca</button></div>`:''}
-   </div>`;
-  }).join('');
-  document.querySelectorAll('[data-confirm]').forEach(b=>b.onclick=()=>confirmAssignment(b.dataset.confirm));
-  document.querySelectorAll('[data-request]').forEach(b=>b.onclick=()=>submitRequest(b.dataset.id,b.dataset.request));
- }catch(e){$('scheduleList').textContent='Erro ao carregar escalas: '+e.message;}
-}
-async function confirmAssignment(id){
- const {error}=await supabase.from('schedule_assignments').update({status:'confirmed',responded_at:new Date().toISOString()}).eq('id',id).eq('volunteer_id',profile.id);
- if(error){setMessage('Não foi possível confirmar. '+error.message);return;}
- setMessage('Presença confirmada.',false);await loadSchedules();
-}
-async function submitRequest(assignmentId,type){
- const label=type==='swap'?'motivo da troca':'motivo da indisponibilidade';
- const message=prompt('Conte brevemente o '+label+' (opcional):')||'';
- const {error}=await supabase.from('schedule_change_requests').insert({assignment_id:assignmentId,volunteer_id:profile.id,request_type:type,message,status:'pending'});
- if(error){setMessage('Não foi possível enviar a solicitação: '+error.message);return;}
- setMessage('Solicitação enviada. Os administradores analisarão e farão qualquer alteração na escala.',false);
-}
-async function loadRequests(){
- $('requestsList').textContent='Carregando...';
- try{
-  const {data,error}=await supabase.from('schedule_change_requests').select('id,assignment_id,volunteer_id,request_type,message,status,created_at,profiles:volunteer_id(full_name),schedule_assignments(function_name,schedules(title,starts_at))').eq('status','pending').order('created_at',{ascending:true});
-  if(error)throw error;
-  if(!data?.length){$('requestsList').innerHTML='<p class="muted">Nenhuma solicitação pendente.</p>';return;}
-  $('requestsList').innerHTML=data.map(r=>{
-   const who=r.profiles?.full_name||'Voluntário', a=r.schedule_assignments, s=a?.schedules;
-   return `<div class="item"><h4>${r.request_type==='swap'?'Solicitação de troca':'Indisponibilidade'} • ${escapeHtml(who)}</h4>
-    <div class="small">${escapeHtml(s?.title||'Escala')} • ${s?.starts_at?dateTimeBR(s.starts_at):''} • ${escapeHtml(a?.function_name||'')}</div>
-    <p>${escapeHtml(r.message||'Sem observação.')}</p>
-    <div class="actionrow"><button data-review="approved" data-id="${r.id}">Aprovar solicitação</button><button class="secondary" data-review="rejected" data-id="${r.id}">Rejeitar</button></div>
-   </div>`;
-  }).join('');
-  document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>reviewRequest(b.dataset.id,b.dataset.review));
- }catch(e){$('requestsList').textContent='Erro ao carregar solicitações: '+e.message;}
-}
-async function reviewRequest(id,status){
- if(!confirm(status==='approved'?'Aprovar esta solicitação? A aprovação não altera automaticamente a escala.':'Rejeitar esta solicitação?'))return;
- const {error}=await supabase.from('schedule_change_requests').update({status,reviewed_by:profile.id,reviewed_at:new Date().toISOString()}).eq('id',id);
- if(error){setMessage('Não foi possível revisar a solicitação: '+error.message);return;}
- setMessage('Solicitação atualizada. Se aprovada, faça manualmente a alteração necessária na escala.',false);await loadRequests();
-}
-$('addAssignment').onclick=addAssignmentRow;
-$('scheduleForm').onsubmit=async e=>{
- e.preventDefault();setMessage('');
- const title=$('customTitle').value.trim()||$('eventPreset').value;
- const date=$('scheduleDate').value, start=$('startTime').value, end=$('endTime').value;
- if(!date||!start){setMessage('Informe data e horário de início.');return;}
- const starts_at=new Date(`${date}T${start}:00`).toISOString();
- const ends_at=end?new Date(`${date}T${end}:00`).toISOString():null;
- const selected=[...document.querySelectorAll('.assignment-row')].map(r=>({volunteer_id:r.querySelector('.volunteer-select').value,function_name:r.querySelector('.function-select').value})).filter(x=>x.volunteer_id);
- if(!selected.length){setMessage('Adicione pelo menos um voluntário à escala.');return;}
- $('saveScheduleBtn').disabled=true;
- try{
-  const {data:schedule,error}=await supabase.from('schedules').insert({title,starts_at,ends_at,notes:$('scheduleNotes').value.trim()||null,created_by:profile.id}).select('id').single();
-  if(error)throw error;
-  const assignments=selected.map(x=>({schedule_id:schedule.id,volunteer_id:x.volunteer_id,function_name:x.function_name,status:'pending'}));
-  const {error:assignError}=await supabase.from('schedule_assignments').insert(assignments);
-  if(assignError)throw assignError;
-  $('scheduleForm').reset();$('assignmentFields').innerHTML='';addAssignmentRow();
-  setMessage('Escala criada e voluntários atribuídos.',false);await refreshData();
- }catch(err){setMessage('Erro ao salvar escala: '+err.message+' Verifique as permissões de gravação no Supabase.');}
- finally{$('saveScheduleBtn').disabled=false;}
-};
-$('refreshBtn').onclick=refreshData;
-$('logoutBtn').onclick=async()=>{await supabase.auth.signOut();profile=null;show('loginView');};
-async function boot(){
- try {
-  const savedUrl=localStorage.getItem('fv_supabase_url');
-  const savedKey=localStorage.getItem('fv_supabase_key');
-  if(!savedUrl||!savedKey){show('configView');return;}
-  $('configError').textContent='Restabelecendo conexão...';
-  if(!(await connect()))return;
-  $('settingsBtn').classList.remove('hidden');
-  const {data:{session}}=await supabase.auth.getSession();
-  $('configError').textContent='';
-  if(session){try{await loadProfile(session.user.id)}catch(e){$('loginError').textContent=e.message;show('loginView')}}else show('loginView');
- } catch(e) {
-  show('loginView');
-  $('loginError').textContent='Não foi possível restabelecer a conexão: '+(e.message || 'erro desconhecido')+'. Atualize a página ou tente novamente.';
- }
-}
-boot();
+ $('connectBtn').addEventListener('click',async()=>{
+  const btn=$('connectBtn');btn.disabled=true;btn.textContent='Validando conexão...';message('configMsg','');
+  try{
+   const url=validUrl($('projectUrl').value.trim());
+   const key=$('publishableKey').value.trim();
+   if(!key || key.startsWith('sb_secret_')) throw new Error('Use a Publishable key ou a chave pública anon. Não use Secret key.');
+   if(!key.startsWith('sb_publishable_')&&!key.startsWith('eyJ')) throw new Error('A chave não parece ser uma Publishable key/anon válida.');
+   getLibrary();
+   const testClient=createSupabase(url,key);
+   const {error}=await testClient.auth.getSession();
+   if(error) throw error;
+   localStorage.setItem(KEY_URL,url);localStorage.setItem(KEY_PUBLIC,key);
+   client=testClient;message('configMsg','Conexão salva. Abrindo login...',false);show('login');message('loginMsg','Conexão pronta. Entre com seu e-mail e senha.');
+  }catch(err){message('configMsg',err.message||String(err),true);}
+  finally{btn.disabled=false;btn.textContent='Salvar conexão';}
+ });
+ $('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();message('loginMsg','');
+  const btn=$('loginBtn');btn.disabled=true;btn.textContent='Entrando...';
+  try{
+   if(!client) await openExistingConnection();
+   if(!client) throw new Error('A conexão não está inicializada. Configure novamente.');
+   const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+   if(error) throw error;
+   await loadProfile(data.user);
+  }catch(err){show('login');message('loginMsg','Não foi possível entrar: '+err.message,true);}
+  finally{btn.disabled=false;btn.textContent='Entrar';}
+ });
+ $('changeConnection').addEventListener('click',()=>{
+  $('projectUrl').value=localStorage.getItem(KEY_URL)||'';
+  $('publishableKey').value=localStorage.getItem(KEY_PUBLIC)||'';
+  show('config');
+ });
+ $('logout').addEventListener('click',async()=>{
+  if(client) await client.auth.signOut();
+  currentUser=null;show('login');message('loginMsg','Você saiu do sistema.');
+ });
+ window.addEventListener('pageshow',()=>{if(!client)openExistingConnection();});
+ // Initial state: credentials persist separately from the Supabase auth session.
+ $('projectUrl').value=localStorage.getItem(KEY_URL)||'';
+ $('publishableKey').value=localStorage.getItem(KEY_PUBLIC)||'';
+ openExistingConnection();
+})();
 </script>
-</body></html>
+</body>
+</html>
