@@ -154,9 +154,27 @@ function loadSupabaseFallback(){
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+async function ensureSupabaseLibrary(){
+ if(window.supabase?.createClient) return true;
+ const sources=[
+  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
+  'https://unpkg.com/@supabase/supabase-js@2'
+ ];
+ for(const src of sources){
+  const loaded=await new Promise(resolve=>{
+   const script=document.createElement('script');
+   script.src=src;
+   script.onload=()=>resolve(!!window.supabase?.createClient);
+   script.onerror=()=>resolve(false);
+   document.head.appendChild(script);
+  });
+  if(loaded) return true;
+ }
+ throw new Error('Não foi possível carregar a biblioteca do Supabase. Verifique a internet e tente novamente.');
+}
 const createClient = (...args) => {
  if (!window.supabase || typeof window.supabase.createClient !== 'function') {
-  throw new Error('A biblioteca de conexão não carregou. Verifique a internet e tente atualizar a página (Ctrl+R).');
+  throw new Error('Biblioteca do Supabase ainda não carregada.');
  }
  return window.supabase.createClient(...args);
 };
@@ -165,10 +183,12 @@ let supabase=window.supabaseClient||null, profile=null, volunteers=[];
 window.addEventListener('midia-supabase-ready', event=>{ supabase=event.detail.client; });
 const functionsList=['Video Maker / Story','Mesa de Som','Projetor','Fotos'];
 function show(view){['configView','loginView','appView'].forEach(v=>$(v).classList.toggle('hidden',v!==view));}
-function connect(){
+async function connect(){
  const url=localStorage.getItem('fv_supabase_url'), key=localStorage.getItem('fv_supabase_key');
  if(!url||!key){show('configView');return false;}
- supabase=window.supabaseClient||createClient(url,key);return true;
+ await ensureSupabaseLibrary();
+ supabase=window.supabaseClient||createClient(url,key);
+ return true;
 }
 $('settingsBtn').onclick=()=>{ $('projectUrl').value=localStorage.getItem('fv_supabase_url')||'';$('publicKey').value=localStorage.getItem('fv_supabase_key')||'';show('configView');};
 $('loginForm').onsubmit=async e=>{
@@ -350,13 +370,18 @@ $('refreshBtn').onclick=refreshData;
 $('logoutBtn').onclick=async()=>{await supabase.auth.signOut();profile=null;show('loginView');};
 async function boot(){
  try {
-  if(!connect())return;
+  const savedUrl=localStorage.getItem('fv_supabase_url');
+  const savedKey=localStorage.getItem('fv_supabase_key');
+  if(!savedUrl||!savedKey){show('configView');return;}
+  $('configError').textContent='Restabelecendo conexão...';
+  if(!(await connect()))return;
   $('settingsBtn').classList.remove('hidden');
   const {data:{session}}=await supabase.auth.getSession();
+  $('configError').textContent='';
   if(session){try{await loadProfile(session.user.id)}catch(e){$('loginError').textContent=e.message;show('loginView')}}else show('loginView');
  } catch(e) {
-  show('configView');
-  $('configError').textContent=e.message || 'Não foi possível iniciar o aplicativo.';
+  show('loginView');
+  $('loginError').textContent='Não foi possível restabelecer a conexão: '+(e.message || 'erro desconhecido')+'. Atualize a página ou tente novamente.';
  }
 }
 boot();
