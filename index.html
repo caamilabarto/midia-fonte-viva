@@ -38,6 +38,8 @@ main{width:min(1180px,100%);margin:auto}.brand{text-align:center;margin:10px 0 2
     <form id="taskForm" class="tile"><h3>Nova tarefa</h3><div class="formgrid">
      <div class="full"><label for="taskTitle">Tarefa</label><input id="taskTitle" required maxlength="180" placeholder="Ex.: Conferir microfones antes do culto"></div>
      <div><label for="taskAssignee">Responsável</label><select id="taskAssignee" required></select></div>
+     <div><label for="taskSchedule">Vincular a evento/escala (opcional)</label><select id="taskSchedule"><option value="">Sem evento vinculado</option></select></div>
+     <div><label for="taskFunction">Função (opcional)</label><select id="taskFunction"><option value="">Não especificada</option><option>Video Maker / Story</option><option>Mesa de Som</option><option>Projetor</option><option>Fotos</option></select></div>
      <div><label for="taskDue">Prazo (opcional)</label><input id="taskDue" type="datetime-local"></div>
      <div class="full"><label for="taskDescription">Orientações (opcional)</label><textarea id="taskDescription" placeholder="Descreva o que precisa ser feito"></textarea></div>
     </div><button id="saveTask" type="submit" style="margin-top:14px">Criar tarefa</button><div id="taskFormMsg" class="msg"></div></form>
@@ -95,8 +97,8 @@ async function loadSharedArts(){const box=$('sharedArtList');if(!box)return;cons
 
 $('projectUrl').value=localStorage.getItem(KEY_URL)||'';$('publishableKey').value=localStorage.getItem(KEY_PUBLIC)||'';show('config');};
 $('logout').onclick=async()=>{if(client)await client.auth.signOut();currentUser=null;currentProfile=null;show('login');msg('loginMsg','Você saiu do sistema.');};
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=async()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='tab-'+b.dataset.tab));if(b.dataset.tab==='arts'){await loadArtVolunteers();await loadArtRequests();}if(b.dataset.tab==='tasks'){await loadTaskVolunteers();await loadAdminTasks();}});
-async function refreshAdmin(){await Promise.all([loadVolunteers(),loadSchedules(),loadRequests(),loadArtVolunteers(),loadArtRequests(),loadTaskVolunteers(),loadAdminTasks()]);}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=async()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='tab-'+b.dataset.tab));if(b.dataset.tab==='arts'){await loadArtVolunteers();await loadArtRequests();}if(b.dataset.tab==='tasks'){await loadTaskVolunteers();await loadTaskSchedules();await loadAdminTasks();}});
+async function refreshAdmin(){await Promise.all([loadVolunteers(),loadSchedules(),loadRequests(),loadArtVolunteers(),loadArtRequests(),loadTaskVolunteers(),loadTaskSchedules(),loadAdminTasks()]);}
 async function loadTaskVolunteers(){
  const sel=$('taskAssignee');if(!sel)return;
  const {data,error}=await client.from('profiles').select('id,full_name').eq('role','volunteer').eq('active',true).order('full_name');
@@ -105,13 +107,26 @@ async function loadTaskVolunteers(){
 }
 function taskStatusLabel(v){return ({pending:'Pendente',in_progress:'Em andamento',done:'Concluída'})[v]||v;}
 function taskDueLabel(v){return v?new Date(v).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'Sem prazo definido';}
+async function loadTaskSchedules(){
+ const sel=$('taskSchedule');if(!sel)return;
+ const previous=sel.value;
+ const {data,error}=await client.from('schedules').select('id,title,starts_at').order('starts_at',{ascending:true});
+ if(error){msg('taskFormMsg','Não foi possível carregar eventos para o checklist: '+error.message,true);return;}
+ sel.innerHTML='<option value="">Sem evento vinculado</option>'+(data||[]).map(s=>`<option value="${s.id}">${esc(s.title)} — ${dateTimeBR(s.starts_at)}</option>`).join('');
+ if(previous&&[...(sel.options)].some(o=>o.value===previous))sel.value=previous;
+}
+async function taskScheduleMap(ids){
+ const unique=[...new Set((ids||[]).filter(Boolean))];if(!unique.length)return new Map();
+ const {data,error}=await client.from('schedules').select('id,title,starts_at').in('id',unique);
+ if(error)throw error;return new Map((data||[]).map(s=>[s.id,s]));
+}
 $('taskForm')?.addEventListener('submit',async e=>{
  e.preventDefault();const btn=$('saveTask');btn.disabled=true;msg('taskFormMsg','Criando tarefa...');
  try{
   const title=$('taskTitle').value.trim(),assigned_to=$('taskAssignee').value;
   if(!assigned_to)throw Error('Selecione um voluntário responsável.');
   const dueValue=$('taskDue').value;
-  const payload={title,description:$('taskDescription').value.trim()||null,assigned_to,due_at:dueValue?new Date(dueValue).toISOString():null,status:'pending',created_by:currentUser.id};
+  const payload={title,description:$('taskDescription').value.trim()||null,assigned_to,schedule_id:$('taskSchedule').value||null,function_name:$('taskFunction').value||null,due_at:dueValue?new Date(dueValue).toISOString():null,status:'pending',created_by:currentUser.id};
   const {error}=await client.from('tasks').insert(payload);
   if(error)throw error;
   e.target.reset();msg('taskFormMsg','Tarefa criada e atribuída com sucesso.');await loadAdminTasks();
@@ -120,23 +135,25 @@ $('taskForm')?.addEventListener('submit',async e=>{
 });
 async function loadAdminTasks(){
  const box=$('adminTaskList');if(!box)return;box.innerHTML='Carregando tarefas...';
- const {data:rows,error}=await client.from('tasks').select('id,title,description,assigned_to,due_at,status,created_at').order('created_at',{ascending:false});
+ const {data:rows,error}=await client.from('tasks').select('id,title,description,assigned_to,due_at,status,created_at,schedule_id,function_name').order('created_at',{ascending:false});
  if(error){box.innerHTML='';msg('adminTaskMsg','Erro ao consultar tarefas: '+error.message,true);return;}
  if(!rows?.length){box.innerHTML='<div class="empty">Nenhuma tarefa cadastrada.</div>';return;}
  const ids=[...new Set(rows.map(x=>x.assigned_to).filter(Boolean))];
  const {data:people,error:peopleErr}=ids.length?await client.from('profiles').select('id,full_name').in('id',ids):{data:[],error:null};
  if(peopleErr){msg('adminTaskMsg','Erro ao consultar responsáveis: '+peopleErr.message,true);return;}
  const names=new Map((people||[]).map(x=>[x.id,x.full_name]));
- box.innerHTML=rows.map(t=>`<article class="item"><div class="itemhead"><div><b>${esc(t.title)}</b><div class="small">Responsável: ${esc(names.get(t.assigned_to)||'Não atribuído')} • Prazo: ${taskDueLabel(t.due_at)}</div></div><span class="badge ${t.status==='pending'?'pending':''}">${taskStatusLabel(t.status)}</span></div><p>${esc(t.description||'Sem orientações adicionais.')}</p><div class="actions">${t.status!=='done'?`<button class="secondary smallbtn" data-admin-task-status="${t.id}" data-next-status="${t.status==='pending'?'in_progress':'done'}">${t.status==='pending'?'Iniciar':'Concluir'}</button>`:''}<button class="danger smallbtn" data-delete-task="${t.id}">Excluir</button></div></article>`).join('');
+ let schedules;try{schedules=await taskScheduleMap(rows.map(x=>x.schedule_id));}catch(err){msg('adminTaskMsg','Tarefas carregadas, mas não foi possível consultar os eventos: '+err.message,true);schedules=new Map();}
+ box.innerHTML=rows.map(t=>{const sc=schedules.get(t.schedule_id);return `<article class="item"><div class="itemhead"><div><b>${esc(t.title)}</b><div class="small">Responsável: ${esc(names.get(t.assigned_to)||'Não atribuído')} • Prazo: ${taskDueLabel(t.due_at)}</div>${sc?`<div class="small">Evento: ${esc(sc.title)} • ${dateTimeBR(sc.starts_at)}</div>`:''}${t.function_name?`<div class="small">Função: ${esc(t.function_name)}</div>`:''}</div><span class="badge ${t.status==='pending'?'pending':''}">${taskStatusLabel(t.status)}</span></div><p>${esc(t.description||'Sem orientações adicionais.')}</p><div class="actions">${t.status!=='done'?`<button class="secondary smallbtn" data-admin-task-status="${t.id}" data-next-status="${t.status==='pending'?'in_progress':'done'}">${t.status==='pending'?'Iniciar':'Concluir'}</button>`:''}<button class="danger smallbtn" data-delete-task="${t.id}">Excluir</button></div></article>`;}).join('');
  box.querySelectorAll('[data-admin-task-status]').forEach(b=>b.onclick=()=>setTaskStatus(b.dataset.adminTaskStatus,b.dataset.nextStatus,true));
  box.querySelectorAll('[data-delete-task]').forEach(b=>b.onclick=()=>deleteTask(b.dataset.deleteTask));
 }
 async function loadMyTasks(){
  const box=$('myTaskList');if(!box)return;box.innerHTML='Carregando suas tarefas...';
- const {data:rows,error}=await client.from('tasks').select('id,title,description,due_at,status,created_at').eq('assigned_to',currentUser.id).order('due_at',{ascending:true});
+ const {data:rows,error}=await client.from('tasks').select('id,title,description,due_at,status,created_at,schedule_id,function_name').eq('assigned_to',currentUser.id).order('due_at',{ascending:true});
  if(error){box.innerHTML='';msg('myTaskMsg','Não foi possível carregar suas tarefas: '+error.message,true);return;}
  if(!rows?.length){box.innerHTML='<div class="empty">Você ainda não possui tarefas atribuídas.</div>';return;}
- box.innerHTML=rows.map(t=>`<article class="item"><div class="itemhead"><div><b>${esc(t.title)}</b><div class="small">Prazo: ${taskDueLabel(t.due_at)}</div></div><span class="badge ${t.status==='pending'?'pending':''}">${taskStatusLabel(t.status)}</span></div><p>${esc(t.description||'Sem orientações adicionais.')}</p><div class="actions">${t.status==='pending'?`<button class="secondary smallbtn" data-vol-task="${t.id}" data-next-status="in_progress">Iniciar tarefa</button>`:''}${t.status==='in_progress'?`<button class="smallbtn" data-vol-task="${t.id}" data-next-status="done">Marcar como concluída</button>`:''}</div></article>`).join('');
+ let schedules;try{schedules=await taskScheduleMap(rows.map(x=>x.schedule_id));}catch(err){msg('myTaskMsg','Tarefas carregadas, mas não foi possível consultar os eventos: '+err.message,true);schedules=new Map();}
+ box.innerHTML=rows.map(t=>{const sc=schedules.get(t.schedule_id);return `<article class="item"><div class="itemhead"><div><b>${esc(t.title)}</b><div class="small">Prazo: ${taskDueLabel(t.due_at)}</div>${sc?`<div class="small">Evento: ${esc(sc.title)} • ${dateTimeBR(sc.starts_at)}</div>`:''}${t.function_name?`<div class="small">Função: ${esc(t.function_name)}</div>`:''}</div><span class="badge ${t.status==='pending'?'pending':''}">${taskStatusLabel(t.status)}</span></div><p>${esc(t.description||'Sem orientações adicionais.')}</p><div class="actions">${t.status==='pending'?`<button class="secondary smallbtn" data-vol-task="${t.id}" data-next-status="in_progress">Iniciar tarefa</button>`:''}${t.status==='in_progress'?`<button class="smallbtn" data-vol-task="${t.id}" data-next-status="done">Marcar como concluída</button>`:''}</div></article>`;}).join('');
  box.querySelectorAll('[data-vol-task]').forEach(b=>b.onclick=()=>setTaskStatus(b.dataset.volTask,b.dataset.nextStatus,false));
 }
 async function setTaskStatus(id,status,isAdmin){
