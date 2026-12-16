@@ -18,7 +18,7 @@ main{width:min(1180px,100%);margin:auto}.brand{text-align:center;margin:10px 0 2
  <div class="card" style="margin-bottom:15px"><div class="top"><div><h2 id="welcome">Painel</h2><div id="role" class="small"></div></div><button id="logout" class="secondary">Sair</button></div></div>
  <div id="adminArea" class="layout hidden">
   <nav class="nav card">
-   <button class="active" data-tab="overview">Visão geral</button><button data-tab="volunteers">Voluntários</button><button data-tab="schedules">Escalas</button><button data-tab="requests">Solicitações</button><button data-tab="arts">Central de Artes</button>
+   <button class="active" data-tab="overview">Visão geral</button><button data-tab="volunteers">Voluntários</button><button data-tab="schedules">Escalas</button><button data-tab="requests">Solicitações</button><button data-tab="tasks">Checklist</button><button data-tab="arts">Central de Artes</button>
   </nav>
   <div class="content">
    <section id="tab-overview" class="card section active"><h2>Visão geral</h2><p class="muted">Resumo da operação da equipe de mídia.</p><div class="grid"><div class="tile stat"><strong id="countVolunteers">—</strong><span class="small">Voluntários ativos</span></div><div class="tile stat"><strong id="countSchedules">—</strong><span class="small">Escalas cadastradas</span></div><div class="tile stat"><strong id="countRequests">—</strong><span class="small">Solicitações pendentes</span></div></div><div class="notice">Use o menu para cadastrar escalas, consultar voluntários e analisar solicitações. As permissões do banco continuam sendo aplicadas pelo Supabase.</div><div id="overviewMsg" class="msg"></div></section>
@@ -34,6 +34,15 @@ main{width:min(1180px,100%);margin:auto}.brand{text-align:center;margin:10px 0 2
     <h3 style="margin-top:22px">Escalas cadastradas</h3><div id="scheduleList"></div><div id="scheduleMsg" class="msg"></div>
    </section>
    <section id="tab-requests" class="card section"><h2>Solicitações da equipe</h2><p class="muted">Analise indisponibilidades e pedidos de troca. A aprovação de indisponibilidade atualiza automaticamente a escala. Pedidos de troca exigem ajuste manual pela administração.</p><div id="requestList"></div><div id="requestMsg" class="msg"></div></section>
+   <section id="tab-tasks" class="card section"><h2>Checklist da equipe</h2><p class="muted">Crie tarefas, atribua responsáveis e acompanhe o andamento. Cada voluntário visualiza apenas as tarefas vinculadas à própria conta.</p>
+    <form id="taskForm" class="tile"><h3>Nova tarefa</h3><div class="formgrid">
+     <div class="full"><label for="taskTitle">Tarefa</label><input id="taskTitle" required maxlength="180" placeholder="Ex.: Conferir microfones antes do culto"></div>
+     <div><label for="taskAssignee">Responsável</label><select id="taskAssignee" required></select></div>
+     <div><label for="taskDue">Prazo (opcional)</label><input id="taskDue" type="datetime-local"></div>
+     <div class="full"><label for="taskDescription">Orientações (opcional)</label><textarea id="taskDescription" placeholder="Descreva o que precisa ser feito"></textarea></div>
+    </div><button id="saveTask" type="submit" style="margin-top:14px">Criar tarefa</button><div id="taskFormMsg" class="msg"></div></form>
+    <h3 style="margin-top:22px">Tarefas cadastradas</h3><div id="adminTaskList"></div><div id="adminTaskMsg" class="msg"></div>
+   </section>
    <section id="tab-arts" class="card section"><h2>Central de Artes</h2><p class="muted">Crie demandas, atribua voluntários, acompanhe entregas e aprove os materiais enviados.</p>
     <form id="artRequestForm" class="tile"><h3>Nova demanda de arte</h3><div class="formgrid">
      <div class="full"><label for="artTitle">Título da demanda</label><input id="artTitle" required maxlength="160" placeholder="Ex.: Arte para Culto da Família"></div>
@@ -48,6 +57,7 @@ main{width:min(1180px,100%);margin:auto}.brand{text-align:center;margin:10px 0 2
   </div>
  </div>
  <div id="volunteerArea" class="card hidden"><h2>Minha escala</h2><p class="muted">Aqui aparecem somente as atribuições vinculadas à sua conta.</p><div id="myAssignments"></div><div id="volunteerAreaMsg" class="msg"></div></div>
+ <div id="volunteerTasksArea" class="card hidden" style="margin-top:15px"><h2>Meu checklist</h2><p class="muted">Aqui aparecem somente as tarefas atribuídas a você. Você pode atualizar o andamento, sem alterar as orientações ou o prazo.</p><div id="myTaskList"></div><div id="myTaskMsg" class="msg"></div></div>
  <div id="volunteerArtsArea" class="card hidden" style="margin-top:15px"><h2>Minhas demandas de arte</h2><p class="muted">Aqui aparecem somente as demandas atribuídas à sua conta. Envie a arte final por esta área.</p><div id="myArtRequests"></div><div id="myArtMsg" class="msg"></div>
   <h3 style="margin-top:24px">Biblioteca de Artes</h3><p class="small">Materiais compartilhados pela administração.</p><div id="sharedArtList"></div>
  </div>
@@ -65,7 +75,7 @@ function createClient(url,key){library();return window.supabase.createClient(url
 function dateBR(v){if(!v)return '—';return new Date(v).toLocaleDateString('pt-BR',{timeZone:'UTC'});}
 function dateTimeBR(v){if(!v)return '—';return new Date(v).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-async function loadProfile(user){currentUser=user;const {data,error}=await client.from('profiles').select('id,full_name,role,active').eq('id',user.id).single();if(error)throw Error('Login aceito, mas não foi possível ler profiles: '+error.message);if(!data.active){await client.auth.signOut();throw Error('Esta conta está inativa. Procure uma administradora.');}if(!['admin','volunteer'].includes(data.role))throw Error('Perfil sem função válida. Confira role em profiles.');currentProfile=data;$('welcome').textContent='Olá, '+(data.full_name||user.email)+'!';$('role').textContent=data.role==='admin'?'Administradora':'Voluntário';show('app');$('adminArea').classList.toggle('hidden',data.role!=='admin');$('volunteerArea').classList.toggle('hidden',data.role!=='volunteer');if(data.role==='admin'){ $('volunteerArtsArea').classList.add('hidden'); await refreshAdmin();}else{ $('volunteerArtsArea').classList.remove('hidden'); await Promise.all([loadMyAssignments(),loadMyArtRequests(),loadSharedArts()]);}}
+async function loadProfile(user){currentUser=user;const {data,error}=await client.from('profiles').select('id,full_name,role,active').eq('id',user.id).single();if(error)throw Error('Login aceito, mas não foi possível ler profiles: '+error.message);if(!data.active){await client.auth.signOut();throw Error('Esta conta está inativa. Procure uma administradora.');}if(!['admin','volunteer'].includes(data.role))throw Error('Perfil sem função válida. Confira role em profiles.');currentProfile=data;$('welcome').textContent='Olá, '+(data.full_name||user.email)+'!';$('role').textContent=data.role==='admin'?'Administradora':'Voluntário';show('app');$('adminArea').classList.toggle('hidden',data.role!=='admin');$('volunteerArea').classList.toggle('hidden',data.role!=='volunteer');if(data.role==='admin'){ $('volunteerTasksArea').classList.add('hidden'); $('volunteerArtsArea').classList.add('hidden'); await refreshAdmin();}else{ $('volunteerTasksArea').classList.remove('hidden'); $('volunteerArtsArea').classList.remove('hidden'); await Promise.all([loadMyAssignments(),loadMyTasks(),loadMyArtRequests(),loadSharedArts()]);}}
 async function restore(){const url=localStorage.getItem(KEY_URL),key=localStorage.getItem(KEY_PUBLIC);if(!url||!key){show('config');return;}try{client=createClient(url,key);const {data,error}=await client.auth.getSession();if(error)throw error;if(data.session)await loadProfile(data.session.user);else show('login');}catch(e){show('login');msg('loginMsg','Não foi possível restaurar o acesso: '+e.message,true);}}
 $('connectBtn').onclick=async()=>{try{const url=validUrl($('projectUrl').value.trim()),key=$('publishableKey').value.trim();if(!key||key.startsWith('sb_secret_'))throw Error('Use somente a Publishable key/anon pública.');if(!key.startsWith('sb_publishable_')&&!key.startsWith('eyJ'))throw Error('A chave não parece ser uma Publishable key/anon válida.');client=createClient(url,key);const {error}=await client.auth.getSession();if(error)throw error;localStorage.setItem(KEY_URL,url);localStorage.setItem(KEY_PUBLIC,key);show('login');msg('loginMsg','Conexão pronta. Entre com seu e-mail e senha.');}catch(e){msg('configMsg',e.message,true);}};
 $('loginForm').onsubmit=async e=>{e.preventDefault();const b=$('loginBtn');b.disabled=true;b.textContent='Entrando...';msg('loginMsg','');try{if(!client)await restore();if(!client)throw Error('Configure a conexão novamente.');const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await loadProfile(data.user);}catch(e){show('login');msg('loginMsg','Não foi possível entrar: '+e.message,true);}finally{b.disabled=false;b.textContent='Entrar';}};
@@ -85,8 +95,62 @@ async function loadSharedArts(){const box=$('sharedArtList');if(!box)return;cons
 
 $('projectUrl').value=localStorage.getItem(KEY_URL)||'';$('publishableKey').value=localStorage.getItem(KEY_PUBLIC)||'';show('config');};
 $('logout').onclick=async()=>{if(client)await client.auth.signOut();currentUser=null;currentProfile=null;show('login');msg('loginMsg','Você saiu do sistema.');};
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=async()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='tab-'+b.dataset.tab));if(b.dataset.tab==='arts'){await loadArtVolunteers();await loadArtRequests();}});
-async function refreshAdmin(){await Promise.all([loadVolunteers(),loadSchedules(),loadRequests(),loadArtVolunteers(),loadArtRequests()]);}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=async()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='tab-'+b.dataset.tab));if(b.dataset.tab==='arts'){await loadArtVolunteers();await loadArtRequests();}if(b.dataset.tab==='tasks'){await loadTaskVolunteers();await loadAdminTasks();}});
+async function refreshAdmin(){await Promise.all([loadVolunteers(),loadSchedules(),loadRequests(),loadArtVolunteers(),loadArtRequests(),loadTaskVolunteers(),loadAdminTasks()]);}
+async function loadTaskVolunteers(){
+ const sel=$('taskAssignee');if(!sel)return;
+ const {data,error}=await client.from('profiles').select('id,full_name').eq('role','volunteer').eq('active',true).order('full_name');
+ if(error){msg('taskFormMsg','Não foi possível carregar voluntários: '+error.message,true);return;}
+ sel.innerHTML='<option value="">Selecione um responsável</option>'+(data||[]).map(v=>`<option value="${v.id}">${esc(v.full_name||'Voluntário')}</option>`).join('');
+}
+function taskStatusLabel(v){return ({pending:'Pendente',in_progress:'Em andamento',done:'Concluída'})[v]||v;}
+function taskDueLabel(v){return v?new Date(v).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'Sem prazo definido';}
+$('taskForm')?.addEventListener('submit',async e=>{
+ e.preventDefault();const btn=$('saveTask');btn.disabled=true;msg('taskFormMsg','Criando tarefa...');
+ try{
+  const title=$('taskTitle').value.trim(),assigned_to=$('taskAssignee').value;
+  if(!assigned_to)throw Error('Selecione um voluntário responsável.');
+  const dueValue=$('taskDue').value;
+  const payload={title,description:$('taskDescription').value.trim()||null,assigned_to,due_at:dueValue?new Date(dueValue).toISOString():null,status:'pending',created_by:currentUser.id};
+  const {error}=await client.from('tasks').insert(payload);
+  if(error)throw error;
+  e.target.reset();msg('taskFormMsg','Tarefa criada e atribuída com sucesso.');await loadAdminTasks();
+ }catch(err){msg('taskFormMsg','Não foi possível criar a tarefa: '+err.message,true);}
+ finally{btn.disabled=false;}
+});
+async function loadAdminTasks(){
+ const box=$('adminTaskList');if(!box)return;box.innerHTML='Carregando tarefas...';
+ const {data:rows,error}=await client.from('tasks').select('id,title,description,assigned_to,due_at,status,created_at').order('created_at',{ascending:false});
+ if(error){box.innerHTML='';msg('adminTaskMsg','Erro ao consultar tarefas: '+error.message,true);return;}
+ if(!rows?.length){box.innerHTML='<div class="empty">Nenhuma tarefa cadastrada.</div>';return;}
+ const ids=[...new Set(rows.map(x=>x.assigned_to).filter(Boolean))];
+ const {data:people,error:peopleErr}=ids.length?await client.from('profiles').select('id,full_name').in('id',ids):{data:[],error:null};
+ if(peopleErr){msg('adminTaskMsg','Erro ao consultar responsáveis: '+peopleErr.message,true);return;}
+ const names=new Map((people||[]).map(x=>[x.id,x.full_name]));
+ box.innerHTML=rows.map(t=>`<article class="item"><div class="itemhead"><div><b>${esc(t.title)}</b><div class="small">Responsável: ${esc(names.get(t.assigned_to)||'Não atribuído')} • Prazo: ${taskDueLabel(t.due_at)}</div></div><span class="badge ${t.status==='pending'?'pending':''}">${taskStatusLabel(t.status)}</span></div><p>${esc(t.description||'Sem orientações adicionais.')}</p><div class="actions">${t.status!=='done'?`<button class="secondary smallbtn" data-admin-task-status="${t.id}" data-next-status="${t.status==='pending'?'in_progress':'done'}">${t.status==='pending'?'Iniciar':'Concluir'}</button>`:''}<button class="danger smallbtn" data-delete-task="${t.id}">Excluir</button></div></article>`).join('');
+ box.querySelectorAll('[data-admin-task-status]').forEach(b=>b.onclick=()=>setTaskStatus(b.dataset.adminTaskStatus,b.dataset.nextStatus,true));
+ box.querySelectorAll('[data-delete-task]').forEach(b=>b.onclick=()=>deleteTask(b.dataset.deleteTask));
+}
+async function loadMyTasks(){
+ const box=$('myTaskList');if(!box)return;box.innerHTML='Carregando suas tarefas...';
+ const {data:rows,error}=await client.from('tasks').select('id,title,description,due_at,status,created_at').eq('assigned_to',currentUser.id).order('due_at',{ascending:true});
+ if(error){box.innerHTML='';msg('myTaskMsg','Não foi possível carregar suas tarefas: '+error.message,true);return;}
+ if(!rows?.length){box.innerHTML='<div class="empty">Você ainda não possui tarefas atribuídas.</div>';return;}
+ box.innerHTML=rows.map(t=>`<article class="item"><div class="itemhead"><div><b>${esc(t.title)}</b><div class="small">Prazo: ${taskDueLabel(t.due_at)}</div></div><span class="badge ${t.status==='pending'?'pending':''}">${taskStatusLabel(t.status)}</span></div><p>${esc(t.description||'Sem orientações adicionais.')}</p><div class="actions">${t.status==='pending'?`<button class="secondary smallbtn" data-vol-task="${t.id}" data-next-status="in_progress">Iniciar tarefa</button>`:''}${t.status==='in_progress'?`<button class="smallbtn" data-vol-task="${t.id}" data-next-status="done">Marcar como concluída</button>`:''}</div></article>`).join('');
+ box.querySelectorAll('[data-vol-task]').forEach(b=>b.onclick=()=>setTaskStatus(b.dataset.volTask,b.dataset.nextStatus,false));
+}
+async function setTaskStatus(id,status,isAdmin){
+ const {error}=await client.from('tasks').update({status}).eq('id',id);
+ if(error){msg(isAdmin?'adminTaskMsg':'myTaskMsg','Não foi possível atualizar a tarefa: '+error.message,true);return;}
+ msg(isAdmin?'adminTaskMsg':'myTaskMsg',status==='done'?'Tarefa concluída.':'Tarefa marcada como em andamento.');
+ await (isAdmin?loadAdminTasks():loadMyTasks());
+}
+async function deleteTask(id){
+ if(!confirm('Excluir esta tarefa?'))return;
+ const {error}=await client.from('tasks').delete().eq('id',id);
+ if(error){msg('adminTaskMsg','Não foi possível excluir a tarefa: '+error.message,true);return;}
+ msg('adminTaskMsg','Tarefa excluída.');await loadAdminTasks();
+}
 async function loadVolunteers(){const box=$('volunteerList');box.innerHTML='Carregando...';const {data,error}=await client.from('profiles').select('id,full_name,phone,active,created_at').eq('role','volunteer').order('full_name');if(error){box.innerHTML='';msg('volunteerMsg','Erro ao consultar voluntários: '+error.message,true);$('countVolunteers').textContent='!';return;}const list=data||[];$('countVolunteers').textContent=list.filter(x=>x.active).length;box.innerHTML=list.length?'<div class="tablewrap"><table><thead><tr><th>Nome</th><th>Telefone</th><th>Status</th></tr></thead><tbody>'+list.map(v=>`<tr><td>${esc(v.full_name||'Sem nome')}</td><td>${esc(v.phone||'—')}</td><td>${v.active?'<span class="badge">Ativo</span>':'<span class="badge rejected">Inativo</span>'}</td></tr>`).join('')+'</tbody></table></div>':'<div class="empty">Nenhum voluntário cadastrado ainda.</div>';}
 async function loadSchedules(){const box=$('scheduleList');box.innerHTML='Carregando...';const {data,error}=await client.from('schedules').select('id,title,starts_at,ends_at,notes,created_at').order('starts_at',{ascending:true});if(error){box.innerHTML='';msg('scheduleMsg','Erro ao consultar escalas: '+error.message,true);$('countSchedules').textContent='!';return;}const rows=data||[];$('countSchedules').textContent=rows.length;box.innerHTML=rows.length?rows.map(s=>`<article class="item"><div class="itemhead"><div><b>${esc(s.title)}</b><div class="small">${dateTimeBR(s.starts_at)}${s.ends_at?' até '+dateTimeBR(s.ends_at):''}</div></div><span class="badge">Escala</span></div><div class="small" style="margin-top:8px">${esc(s.notes||'Sem observações')}</div><div class="actions"><button class="secondary smallbtn" data-assignees="${s.id}">Ver atribuições</button><button class="danger smallbtn" data-delete="${s.id}">Excluir escala</button></div><div id="assign-${s.id}" class="small" style="margin-top:8px"></div></article>`).join(''):'<div class="empty">Nenhuma escala cadastrada.</div>';box.querySelectorAll('[data-assignees]').forEach(b=>b.onclick=()=>showAssignments(b.dataset.assignees));box.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteSchedule(b.dataset.delete));}
 $('scheduleForm').onsubmit=async e=>{e.preventDefault();const b=$('saveSchedule');b.disabled=true;msg('scheduleFormMsg','Salvando escala...');try{const type=$('eventType').value,custom=$('customTitle').value.trim(),title=custom||type;if(type==='Outros'&&!custom)throw Error('Informe o nome do evento.');const date=$('scheduleDate').value,start=$('scheduleStart').value,end=$('scheduleEnd').value;if(end&&end<start)throw Error('O horário de término deve ser posterior ao início.');const starts_at=new Date(date+'T'+start+':00').toISOString(),ends_at=end?new Date(date+'T'+end+':00').toISOString():null;const {data,error}=await client.from('schedules').insert({title,starts_at,ends_at,notes:$('scheduleNotes').value.trim()||null,created_by:currentUser.id}).select('id').single();if(error)throw error;msg('scheduleFormMsg','Escala criada. Agora você pode atribuir os voluntários e funções.');$('scheduleForm').reset();await loadSchedules();await showAssignments(data.id);}catch(err){msg('scheduleFormMsg','Não foi possível criar: '+err.message,true);}finally{b.disabled=false;}};
