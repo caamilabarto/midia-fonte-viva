@@ -1,16 +1,31 @@
 {
-  "id": "./",
-  "name": "MÍDIA — A SERVIÇO DO REINO",
+  "name": "FV Mídia — A Serviço do Reino",
   "short_name": "FV Mídia",
-  "description": "Gestão da mídia da Comunidade Fonte Viva.",
-  "lang": "pt-BR",
+  "description": "Cada detalhe comunica, cada registro eterniza e cada mensagem anuncia Cristo.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#101510",
-  "theme_color": "#101510",
+  "background_color": "#050705",
+  "theme_color": "#050705",
+  "orientation": "portrait",
   "icons": [
-    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
