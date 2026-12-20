@@ -66,7 +66,70 @@ hr{opacity:.55}
 @media(max-width:760px){#adminArea{display:flex;flex-direction:column;gap:12px}#adminArea>.nav{padding:9px}#tab-overview{padding:15px}#tab-overview .stat{min-height:76px;padding:13px}#tab-overview .stat strong{font-size:27px}}
 @media(min-width:761px) and (max-width:980px){#adminArea{grid-template-columns:190px minmax(0,1fr)}#tab-overview{padding:18px}}
 </style>
-<style id="fv-panel-visibility-fix">#config.hidden,#login.hidden,#app.hidden{display:none!important}#config:not(.hidden),#login:not(.hidden),#app:not(.hidden){display:block}</style>\n</head>
+<style id="fv-panel-visibility-fix">#config.hidden,#login.hidden,#app.hidden{display:none!important}#config:not(.hidden),#login:not(.hidden),#app:not(.hidden){display:block}</style>\n<style id="fv-final-responsive-design">
+/* FV MIDIA — acabamento visual responsivo; somente CSS, sem alterar funcionalidades. */
+:root{--bg:#050705;--panel:#0c100d;--panel2:#080c09;--line:#27352a;--green:#76d900;--green2:#c3ff35;--focus:#d4ff72}
+body{background:radial-gradient(ellipse at 8% 0%,rgba(48,105,16,.28),transparent 34%),radial-gradient(ellipse at 100% 30%,rgba(30,86,18,.16),transparent 32%),#050705;color:#f5f8f3}
+.brand{position:relative;padding:22px 14px 20px;margin:0 0 22px;border-bottom:1px solid #263c23;background:linear-gradient(180deg,rgba(8,16,9,.35),transparent);}
+.brand h1{font-size:clamp(36px,5vw,52px);font-weight:900;letter-spacing:.24em;color:#f7fff4;text-shadow:0 0 22px rgba(118,217,0,.24)}
+.brand p{font-size:clamp(13px,1.8vw,16px);font-weight:850;letter-spacing:.28em;color:var(--green2);margin:9px 0 12px;text-shadow:0 0 14px rgba(118,217,0,.22)}
+.brand .phrase{font-size:clamp(13px,1.6vw,16px);color:#d5ded3;line-height:1.55}
+.brand .small{font-size:clamp(12px,1.4vw,14px);color:#c8d4c6!important;line-height:1.5}
+.card{background:linear-gradient(145deg,rgba(15,21,16,.98),rgba(7,11,8,.99));border-color:#2b3c2d;box-shadow:0 16px 42px rgba(0,0,0,.48)}
+.tile,.item{background:linear-gradient(145deg,#111a12,#080d09);border-color:#2a3a2b}
+button{background:linear-gradient(135deg,#8ce500,#3f9e12);color:#071006;font-weight:800}
+.nav button.active{background:linear-gradient(135deg,#8ce500,#3f9e12);color:#071006}
+.notif-bell{background:#172318;color:#d6ff69;border-color:#3c542c}
+.stat strong{color:var(--green2)}
+th,.calendar-dayname{color:var(--green2)}
+.calendar-day.today{border-color:var(--green);box-shadow:inset 0 0 0 1px rgba(118,217,0,.28)}
+.calendar-day.selected{outline-color:var(--green)}
+.calendar-dot{background:#1b3218;color:#d9ffad}
+@media(max-width:760px){
+ body{padding:8px;padding-bottom:22px}
+ main{width:100%}
+ .brand{padding:16px 8px 15px;margin-bottom:13px}
+ .brand h1{font-size:36px;letter-spacing:.2em}
+ .brand p{font-size:13px;letter-spacing:.2em;margin:6px 0 9px}
+ .brand .phrase{max-width:34em;margin:0 auto;font-size:13px;line-height:1.45}
+ .brand .small{font-size:12px;line-height:1.45}
+ .card{border-radius:16px;padding:13px}
+ #app>.card:first-child{padding:14px}
+ .top{gap:8px;align-items:center}
+ .top h2{font-size:19px;line-height:1.2}
+ .notif-wrap{gap:6px}
+ .notif-bell{padding:9px 10px}
+ .layout{display:flex;flex-direction:column;gap:11px}
+ .nav{width:100%;display:flex;gap:7px;overflow-x:auto;position:sticky;top:0;z-index:20;padding:8px;background:#080d09;border:1px solid #263829;border-radius:13px;scrollbar-width:thin}
+ .nav button{flex:0 0 auto;white-space:nowrap;font-size:12px;padding:9px 11px;min-height:40px}
+ .content{width:100%;min-width:0}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:13px 0}
+ .stat{padding:12px!important;min-width:0}
+ .stat strong{font-size:24px}
+ .formgrid{grid-template-columns:1fr;gap:9px}
+ .formgrid .full{grid-column:auto}
+ .calendar-head{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:center}
+ .calendar-head>h3{grid-column:1/-1;grid-row:1;text-align:center;font-size:16px;padding:5px 0}
+ .calendar-head>[data-cal-prev]{grid-column:1;grid-row:2}
+ .calendar-head>.row{grid-column:2;grid-row:2;gap:6px}
+ .calendar-head .row button{flex:1;padding:8px 7px;font-size:12px}
+ .calendar-grid{gap:4px}
+ .calendar-day{min-height:58px;padding:5px;border-radius:8px}
+ .calendar-dayname{font-size:10px;padding:6px 1px}
+ .calendar-dot{font-size:8px;padding:2px;margin-top:3px}
+ .tablewrap{max-width:100%}
+}
+@media(max-width:380px){
+ .brand h1{font-size:32px}
+ .grid{gap:6px}
+ .stat strong{font-size:21px}
+ .calendar-day{min-height:51px;padding:3px}
+ .calendar-daynum{font-size:11px}
+ .notif-wrap{flex-wrap:nowrap}
+}
+
+</style>
+</head>
 <body><main>
 <header class="brand"><h1>MÍDIA</h1><p>A SERVIÇO DO REINO</p><div class="phrase">Cada detalhe comunica, cada registro eterniza e cada mensagem anuncia Cristo.</div><div class="small" style="margin-top:5px;font-style:italic">“Escreve a visão e torna-a bem legível.” — Habacuque 2:2</div></header>
 <section id="config" class="card auth"><h2>Conectar ao Supabase</h2><p class="muted">Configure a conexão uma única vez neste navegador.</p><label for="projectUrl">Project URL</label><input id="projectUrl" type="url" placeholder="https://seu-projeto.supabase.co"><label for="publishableKey">Publishable key</label><input id="publishableKey" type="password" placeholder="sb_publishable_..."><button id="connectBtn" class="fullbtn">Salvar conexão</button><div id="configMsg" class="msg"></div><p class="small">Use somente a chave pública Publishable/anon. Nunca coloque uma Secret key aqui.</p></section>
